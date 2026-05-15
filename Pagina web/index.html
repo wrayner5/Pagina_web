@@ -1,609 +1,443 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Cafeterías SENA Yamboró</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-scroll-behavior:smooth;
+font-family:Poppins,sans-serif;
 }
+
 body{
-font-family:'Poppins',sans-serif;
-background:#04110a;
+background:#0b1f16;
 color:white;
-overflow-x:hidden;
 }
-body::before{
-content:'';
-position:fixed;
-width:200%;
-height:200%;
-background:
-radial-gradient(circle,#00ff8830 1px,transparent 1px);
-background-size:45px 45px;
-animation:fondo 25s linear infinite;
-z-index:-3;
-}
-@keyframes fondo{
-0%{
-transform:translate(0,0);
-}
-100%{
-transform:translate(-250px,-250px);
-}
-}
-.particulas{
-position:fixed;
-width:100%;
-height:100%;
-overflow:hidden;
-z-index:-2;
-}
-.particulas span{
-position:absolute;
-width:4px;
-height:4px;
-background:#00ff88;
-border-radius:50%;
-animation:flotar linear infinite;
-opacity:.7;
-}
-@keyframes flotar{
-0%{
-transform:translateY(100vh) scale(0);
-opacity:0;
-}
-50%{
-opacity:1;
-}
-100%{
-transform:translateY(-10vh) scale(1.5);
-opacity:0;
-}
-}
+
 nav{
-position:fixed;
-top:0;
-width:100%;
-padding:20px 70px;
+background:#062417;
+padding:15px 40px;
 display:flex;
 justify-content:space-between;
 align-items:center;
-background:rgba(0,0,0,0.35);
-backdrop-filter:blur(15px);
-z-index:999;
-border-bottom:1px solid rgba(255,255,255,0.08);
 }
+
 .logo{
-font-size:30px;
-font-weight:800;
 color:#00ff88;
-letter-spacing:2px;
+font-size:25px;
+font-weight:bold;
 }
+
 nav ul{
 display:flex;
-gap:28px;
+gap:20px;
 list-style:none;
 }
+
 nav a{
-text-decoration:none;
 color:white;
-transition:.3s;
-position:relative;
-font-weight:500;
+text-decoration:none;
 }
-nav a::after{
-content:'';
-position:absolute;
-left:0;
-bottom:-6px;
-width:0%;
-height:2px;
-background:#00ff88;
-transition:.4s;
-}
-nav a:hover::after{
-width:100%;
-}
-nav a:hover{
-color:#00ff88;
-}
+
 .hero{
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
 text-align:center;
 padding:120px 20px;
 }
+
 .hero h1{
-font-size:82px;
-max-width:1200px;
-line-height:1.1;
-background:linear-gradient(90deg,#00ff88,#00d9ff);
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-animation:entrada 1.5s ease;
-}
-.hero p{
-margin-top:30px;
-max-width:900px;
-font-size:22px;
-line-height:1.9;
-color:#d9d9d9;
-animation:entrada2 2s ease;
-}
-@keyframes entrada{
-from{
-opacity:0;
-transform:translateY(60px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-@keyframes entrada2{
-from{
-opacity:0;
-transform:translateY(80px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-.botones{
-margin-top:45px;
-display:flex;
-gap:20px;
-flex-wrap:wrap;
-}
-.btn{
-padding:16px 42px;
-border:none;
-border-radius:50px;
-cursor:pointer;
-font-size:17px;
-font-weight:600;
-transition:.4s;
-}
-.btn-principal{
-background:linear-gradient(45deg,#00ff88,#00bfff);
-color:white;
-box-shadow:0 0 35px #00ff8850;
-}
-.btn-principal:hover{
-transform:translateY(-5px) scale(1.05);
-box-shadow:0 0 55px #00ff88;
-}
-.btn-secundario{
-background:transparent;
-border:2px solid #00ff88;
-color:#00ff88;
-}
-.btn-secundario:hover{
-background:#00ff88;
-color:black;
-transform:translateY(-5px);
-}
-section{
-padding:120px 10%;
-}
-.titulo{
-text-align:center;
 font-size:55px;
 color:#00ff88;
-margin-bottom:80px;
-position:relative;
 }
-.titulo::after{
-content:'';
-position:absolute;
-left:50%;
-bottom:-18px;
-transform:translateX(-50%);
-width:120px;
-height:4px;
+
+.hero p{
+margin-top:20px;
+line-height:1.8;
+}
+
+button{
+margin-top:25px;
+padding:12px 25px;
+border:none;
+border-radius:5px;
 background:#00ff88;
-border-radius:20px;
+color:black;
+font-weight:bold;
+cursor:pointer;
 }
+
+section{
+padding:80px 10%;
+}
+
+.titulo{
+text-align:center;
+margin-bottom:40px;
+color:#00ff88;
+}
+
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-gap:35px;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
 }
+
 .card{
-background:rgba(255,255,255,0.05);
-border:1px solid rgba(255,255,255,0.08);
-backdrop-filter:blur(12px);
-border-radius:28px;
-padding:35px;
-position:relative;
-overflow:hidden;
-transition:.5s;
+background:#123326;
+padding:20px;
+border-radius:10px;
 }
-.card::before{
-content:'';
-position:absolute;
-width:240px;
-height:240px;
-background:#00ff8820;
-border-radius:50%;
-top:-120px;
-right:-120px;
-}
-.card:hover{
-transform:translateY(-12px);
-box-shadow:0 0 45px rgba(0,255,136,.2);
-}
+
 .card h2{
-margin-bottom:18px;
 color:#00ff88;
-font-size:28px;
+margin-bottom:15px;
 }
-.card p{
-line-height:1.9;
-color:#d9d9d9;
-}
-.card ul{
-padding-left:20px;
-margin-top:15px;
-}
+
+.card p,
 .card li{
-margin-bottom:12px;
-color:#d9d9d9;
+line-height:1.7;
 }
+
 table{
 width:100%;
 border-collapse:collapse;
-overflow:hidden;
-border-radius:20px;
 margin-top:20px;
 }
+
+th,td{
+border:1px solid #ffffff20;
+padding:10px;
+text-align:center;
+}
+
 th{
 background:#00ff8820;
-padding:18px;
 color:#00ff88;
 }
-td{
-padding:16px;
-text-align:center;
-background:rgba(255,255,255,0.03);
-border:1px solid rgba(255,255,255,0.05);
-}
-.timeline{
-position:relative;
-}
-.timeline::before{
-content:'';
-position:absolute;
-left:50%;
-width:4px;
-height:100%;
-background:#00ff88;
-transform:translateX(-50%);
-}
-.container{
-width:50%;
-padding:20px 50px;
-position:relative;
-}
-.container.left{
-left:0;
-}
-.container.right{
-left:50%;
-}
-.content{
-background:rgba(255,255,255,0.05);
-border:1px solid rgba(255,255,255,0.08);
-border-radius:25px;
-padding:30px;
-transition:.4s;
-}
-.content:hover{
-transform:scale(1.03);
-}
-.content h3{
-color:#00ff88;
-margin-bottom:10px;
-}
+
 footer{
-padding:60px;
+background:#062417;
 text-align:center;
-background:#020503;
-margin-top:70px;
-border-top:1px solid rgba(255,255,255,0.05);
+padding:30px;
 }
-footer p{
-color:#bdbdbd;
-}
-@media(max-width:950px){
-.hero h1{
-font-size:50px;
-}
-.hero p{
-font-size:18px;
-}
-nav{
-padding:20px;
-}
+@media(max-width:800px){
+
 nav ul{
 display:none;
 }
-.timeline::before{
-left:20px;
+
+.hero h1{
+font-size:38px;
 }
-.container{
+
+
+}
+.card{
+background:#123326;
+padding:20px;
+border-radius:10px;
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+background:#184632;
+}
+
+.incremental{
+padding:80px 10%;
+}
+
+.titulo{
+text-align:center;
+font-size:50px;
+color:#00ff88;
+margin-bottom:50px;
+}
+
+.contenedor-modelo{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.modelo-card{
+background:rgba(255,255,255,.05);
+padding:40px;
+border-radius:20px;
+width:450px;
+text-align:center;
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+transition:.3s;
+}
+
+.modelo-card:hover{
+transform:translateY(-10px);
+}
+
+.modelo-card h2{
+font-size:35px;
+color:#00ff88;
+margin-bottom:20px;
+}
+
+.modelo-card p{
+font-size:18px;
+color:#ddd;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.btn-modelo{
+display:inline-block;
+padding:15px 30px;
+background:#00ff88;
+color:black;
+text-decoration:none;
+border-radius:10px;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-modelo:hover{
+transform:scale(1.05);
+}
+.gantt{
+padding:90px 5%;
+}
+
+.titulo-gantt{
+text-align:center;
+font-size:55px;
+color:#00ff88;
+margin-bottom:40px;
+}
+
+.gantt-info{
+max-width:1200px;
+margin:auto;
+margin-bottom:40px;
+text-align:center;
+}
+
+.gantt-info p{
+font-size:19px;
+color:#ddd;
+line-height:1.9;
+margin-bottom:20px;
+}
+
+.tabla-gantt{
+overflow-x:auto;
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+}
+
+table{
 width:100%;
-padding-left:70px;
-padding-right:20px;
+border-collapse:collapse;
+min-width:1600px;
 }
-.container.right{
-left:0;
+
+th{
+background:#00ff88;
+color:black;
+padding:18px;
+font-size:17px;
 }
+
+td{
+border:1px solid rgba(255,255,255,.1);
+padding:16px;
+text-align:center;
+font-size:16px;
+color:#ddd;
+}
+
+.actividad{
+font-weight:600;
+text-align:left;
+}
+
+.x{
+background:#00ff88;
+color:black;
+font-weight:bold;
 }
 </style>
 </head>
+
 <body>
-<div class="particulas"></div>
+
 <nav>
 <div class="logo">CAFETERÍAS SENA</div>
+
 <ul>
 <li><a href="#proyecto">Proyecto</a></li>
 <li><a href="#objetivos">Objetivos</a></li>
 <li><a href="#metodologias">Metodologías</a></li>
-<li><a href="#gantt">Diagrama de gantt</a></li>
+<li><a href="#incremental">Incremental</a></li>
+<li><a href="#gantt">Gantt</a></li>
 </ul>
 </nav>
+
 <section class="hero">
-<h1>
-Sistema Inteligente de Cafeterías SENA Yamboró
-</h1>
+
+<h1>Sistema Inteligente de Cafeterías SENA Yamboró</h1>
+
 <p>
-Plataforma tecnológica moderna enfocada en automatizar procesos administrativos,
-ventas, inventario y beneficios alimentarios de las cafeterías del SENA.
+Plataforma tecnológica moderna enfocada en automatizar procesos administrativos, ventas, inventario y beneficios alimentarios de las cafeterías del SENA.
 </p>
-<div class="botones">
-<button class="btn btn-principal" onclick="mensaje()">
+
+<button onclick="mensaje()">
 Explorar Proyecto
 </button>
-<button class="btn btn-secundario">
-Ver Más
-</button>
-</div>
+
 </section>
-<section id="proyecto">
-<h1 class="titulo">¿Qué se va a hacer?</h1>
-<div class="grid">
-<div class="card">
-<h2>Sistema Inteligente</h2>
-<p>
-Se desarrollará una plataforma tecnológica moderna para automatizar
-procesos administrativos y operativos de las cafeterías del SENA Yamboró.
-</p>
-</div>
-<div class="card">
-<h2>¿Por qué se realizará?</h2>
-<p>
-Actualmente muchos procesos son manuales, generando retrasos,
-errores y desorganización administrativa.
-</p>
-</div>
-<div class="card">
-<h2>Beneficios Generales</h2>
-<ul>
-<li>Automatización</li>
-<li>Mejor organización</li>
-<li>Control de inventario</li>
-<li>Mayor eficiencia</li>
-<li>Reportes automáticos</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="objetivos">
-<h1 class="titulo">Objetivos del Proyecto</h1>
-<div class="grid">
-<div class="card">
-<h2>Objetivo General</h2>
-<p>
-Desarrollar un sistema inteligente que optimice la gestión de cafeterías
-mediante herramientas tecnológicas modernas.
-</p>
-</div>
-<div class="card">
-<h2>Objetivos Específicos</h2>
-<ul>
-<li>Automatizar procesos.</li>
-<li>Gestionar inventario.</li>
-<li>Mejorar atención.</li>
-<li>Generar reportes.</li>
-<li>Facilitar acceso móvil.</li>
-</ul>
-</div>
-<div class="card">
-<h2>Justificación</h2>
-<p>
-La implementación del sistema permitirá modernizar la cafetería,
-mejorando la eficiencia y administración.
-</p>
-</div>
-</div>
-</section>
+
 <section id="metodologias">
+
 <h1 class="titulo">Metodologías de Desarrollo</h1>
+
 <div class="grid">
-<div class="card">
+
+<a href="cascada.html" class="card">
 <h2>Modelo Cascada</h2>
 <p>
 Metodología secuencial donde cada etapa debe finalizar antes de avanzar.
 </p>
-</div>
-<div class="card">
+</a>
+
+<a href="espiral.html" class="card">
 <h2>Modelo Espiral</h2>
 <p>
 Metodología basada en análisis de riesgos y ciclos constantes.
 </p>
-</div>
-<div class="card">
+</a>
+
+<a href="scrum.html" class="card">
 <h2>Scrum</h2>
 <p>
 Metodología ágil enfocada en trabajo colaborativo y Sprint.
 </p>
-</div>
-<div class="card">
+</a>
+
+<a href="xp.html" class="card">
 <h2>Extreme Programming</h2>
 <p>
 Metodología enfocada en pruebas constantes y calidad del software.
 </p>
-</div>
-<div class="card">
+</a>
+
+<a href="incremental.html" class="card">
 <h2>Modelo Incremental</h2>
 <p>
 Metodología seleccionada para desarrollar el sistema por módulos.
 </p>
+</a>
+
 </div>
-</div>
+
 </section>
 <section id="incremental">
-<h1 class="titulo">Aplicación del Modelo Incremental</h1>
-<div class="grid">
-<div class="card">
-<h2>¿Cómo se aplicará?</h2>
+
+<h1 class="titulo">
+Aplicación del Modelo Incremental
+</h1>
+
+<div class="contenedor-modelo">
+
+<div class="modelo-card">
+
+<h2>
+Modelo Incremental
+</h2>
+
 <p>
-El sistema inteligente de cafeterías SENA Yamboró será desarrollado
-mediante el modelo incremental, construyendo el software por etapas
-o módulos funcionales.
+Metodología utilizada para desarrollar el sistema inteligente de cafeterías por módulos o etapas.
 </p>
-<p style="margin-top:15px;">
-Cada incremento agregará nuevas funcionalidades hasta completar
-todo el sistema, permitiendo realizar pruebas y mejoras constantes.
-</p>
+
+<a href="aplicacion_incremental.html" class="btn-modelo">
+Ver Información Completa
+</a>
+
 </div>
-<div class="card">
-<h2>Incremento 1</h2>
-<ul>
-<li>Diseño visual del sistema.</li>
-<li>Inicio de sesión.</li>
-<li>Registro de usuarios.</li>
-<li>Creación de base de datos.</li>
-<li>Roles de administrador y cajero.</li>
-</ul>
+
 </div>
-<div class="card">
-<h2>Incremento 2</h2>
-<ul>
-<li>Módulo de inventario.</li>
-<li>Registro de productos.</li>
-<li>Control de stock.</li>
-<li>Categorías de productos.</li>
-<li>Alertas de inventario.</li>
-</ul>
-</div>
-<div class="card">
-<h2>Incremento 3</h2>
-<ul>
-<li>Sistema de ventas.</li>
-<li>Carrito de compras.</li>
-<li>Procesamiento de pagos.</li>
-<li>Generación de facturas.</li>
-<li>Control de pedidos.</li>
-</ul>
-</div>
-<div class="card">
-<h2>Incremento 4</h2>
-<ul>
-<li>Reportes automáticos.</li>
-<li>Estadísticas de ventas.</li>
-<li>Reportes financieros.</li>
-<li>Historial de movimientos.</li>
-<li>Panel administrativo.</li>
-</ul>
-</div>
-<div class="card">
-<h2>Incremento 5</h2>
-<ul>
-<li>Beneficios alimentarios.</li>
-<li>Control de aprendices.</li>
-<li>Optimización del sistema.</li>
-<li>Pruebas finales.</li>
-<li>Implementación completa.</li>
-</ul>
-</div>
-</div>
+
 </section>
+
 <section id="gantt">
 
-<h1 class="titulo">Diagrama de Gantt </h1>
+<h1 class="titulo-gantt">
+Diagrama de Gantt del Proyecto
+</h1>
 
-<div class="card">
+<div class="gantt-info">
+
+<p>
+El diagrama de Gantt permite organizar y planificar cada una de las actividades necesarias para el desarrollo del sistema inteligente de cafeterías SENA Yamboró.
+</p>
+
+<p>
+Gracias a este cronograma es posible controlar el tiempo de ejecución de cada etapa, mantener una mejor organización y supervisar el avance del proyecto durante todo el desarrollo del software.
+</p>
+
+<p>
+Cada actividad representa una fase importante del sistema, desde la investigación inicial hasta las pruebas finales y entrega del proyecto.
+</p>
+
+</div>
+
+<div class="tabla-gantt">
 
 <table>
 
 <tr>
-
-<th>Actividades</th>
-<th>Semana 1</th>
-<th>Semana 2</th>
-<th>Semana 3</th>
-<th>Semana 4</th>
-<th>Semana 5</th>
-<th>Semana 6</th>
-<th>Semana 7</th>
-<th>Semana 8</th>
-
+<th>Actividad</th>
+<th>Descripción</th>
+<th>S1</th>
+<th>S2</th>
+<th>S3</th>
+<th>S4</th>
+<th>S5</th>
+<th>S6</th>
+<th>S7</th>
+<th>S8</th>
+<th>S9</th>
+<th>S10</th>
+<th>S11</th>
+<th>S12</th>
 </tr>
 
 <tr>
+<td class="actividad">
+Investigación del Proyecto
+</td>
 
-<td>Recolección de Información</td>
+<td>
+Búsqueda de información relacionada con sistemas inteligentes de cafeterías, metodologías de desarrollo y herramientas tecnológicas.
+</td>
 
-<td>████</td>
-<td>████</td>
+<td class="x">X</td>
+<td class="x">X</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-
-</tr>
-
-<tr>
-
-<td>Análisis del Proyecto</td>
-
-<td></td>
-<td>████</td>
-<td>████</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-
-</tr>
-
-<tr>
-
-<td>Diseño del Sistema</td>
-
-<td></td>
-<td></td>
-<td>████</td>
-<td>████</td>
 <td></td>
 <td></td>
 <td></td>
@@ -612,13 +446,46 @@ todo el sistema, permitiendo realizar pruebas y mejoras constantes.
 </tr>
 
 <tr>
+<td class="actividad">
+Análisis de Requisitos
+</td>
 
-<td>Diseño de Base de Datos</td>
+<td>
+Identificación de necesidades, funciones y requerimientos del sistema para garantizar el correcto funcionamiento del software.
+</td>
+
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+
+</tr>
+
+<tr>
+<td class="actividad">
+Diseño del Sistema
+</td>
+
+<td>
+Creación de diagramas, estructura visual, diseño de interfaces y organización general del sistema.
+</td>
 
 <td></td>
 <td></td>
-<td>████</td>
-<td>████</td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -627,14 +494,47 @@ todo el sistema, permitiendo realizar pruebas y mejoras constantes.
 </tr>
 
 <tr>
+<td class="actividad">
+Diseño de Base de Datos
+</td>
 
-<td>Desarrollo Login y Usuarios</td>
+<td>
+Organización de tablas, usuarios, productos, ventas y almacenamiento de información dentro del sistema.
+</td>
 
 <td></td>
 <td></td>
 <td></td>
-<td>████</td>
-<td>████</td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+
+</tr>
+
+<tr>
+<td class="actividad">
+Inicio de Sesión
+</td>
+
+<td>
+Desarrollo del módulo de autenticación para permitir acceso seguro de administradores y usuarios.
+</td>
+
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -642,83 +542,61 @@ todo el sistema, permitiendo realizar pruebas y mejoras constantes.
 </tr>
 
 <tr>
+<td class="actividad">
+Registro de Usuarios
+</td>
 
-<td>Módulo de Inventario</td>
-
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>████</td>
-<td>████</td>
-<td></td>
-<td></td>
-
-</tr>
-
-<tr>
-
-<td>Módulo de Ventas</td>
+<td>
+Implementación del módulo encargado del registro y administración de usuarios dentro del sistema.
+</td>
 
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td>████</td>
-<td>████</td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+<td></td>
 <td></td>
 <td></td>
 
 </tr>
 
 <tr>
+<td class="actividad">
+Módulo de Inventario
+</td>
 
-<td>Carrito de Compras</td>
-
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>████</td>
-<td>████</td>
-<td></td>
-
-</tr>
-
-<tr>
-
-<td>Beneficios Alimentarios</td>
+<td>
+Desarrollo del control de productos, cantidades disponibles y actualización automática del inventario.
+</td>
 
 <td></td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td>████</td>
-<td>████</td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+<td></td>
 <td></td>
 
 </tr>
 
 <tr>
+<td class="actividad">
+Sistema de Ventas
+</td>
 
-<td>Reportes y Estadísticas</td>
-
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>████</td>
-<td>████</td>
-
-</tr>
-
-<tr>
-
-<td>Pruebas del Sistema</td>
+<td>
+Creación del módulo de ventas para registrar compras, calcular precios y generar comprobantes automáticamente.
+</td>
 
 <td></td>
 <td></td>
@@ -726,14 +604,23 @@ todo el sistema, permitiendo realizar pruebas y mejoras constantes.
 <td></td>
 <td></td>
 <td></td>
-<td>████</td>
-<td>████</td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+<td></td>
 
 </tr>
 
 <tr>
+<td class="actividad">
+Beneficios Alimentarios
+</td>
 
-<td>Implementación Final</td>
+<td>
+Implementación del control de subsidios y beneficios alimentarios para estudiantes autorizados.
+</td>
 
 <td></td>
 <td></td>
@@ -742,7 +629,107 @@ todo el sistema, permitiendo realizar pruebas y mejoras constantes.
 <td></td>
 <td></td>
 <td></td>
-<td>████</td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+<td></td>
+
+</tr>
+
+<tr>
+<td class="actividad">
+Reportes y Estadísticas
+</td>
+
+<td>
+Generación de reportes administrativos, estadísticas de ventas y control financiero del sistema.
+</td>
+
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+<td></td>
+
+</tr>
+
+<tr>
+<td class="actividad">
+Pruebas del Sistema
+</td>
+
+<td>
+Verificación del funcionamiento correcto de todos los módulos y detección de errores del software.
+</td>
+
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+
+</tr>
+
+<tr>
+<td class="actividad">
+Corrección de Errores
+</td>
+
+<td>
+Optimización del sistema, solución de fallos y mejoras finales del software.
+</td>
+
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="x">X</td>
+<td class="x">X</td>
+
+</tr>
+
+<tr>
+<td class="actividad">
+Entrega Final
+</td>
+
+<td>
+Presentación oficial del sistema inteligente de cafeterías completamente funcional.
+</td>
+
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td class="x">X</td>
 
 </tr>
 
@@ -756,18 +743,12 @@ todo el sistema, permitiendo realizar pruebas y mejoras constantes.
 Proyecto Formativo SENA — Cafeterías Yamboró © 2026
 </p>
 </footer>
+
 <script>
 function mensaje(){
-alert("Quieres saber mas");
-}
-const particulas = document.querySelector(".particulas");
-for(let i=0;i<80;i++){
-let span = document.createElement("span");
-span.style.left=Math.random()*100+"vw";
-span.style.animationDuration=5+Math.random()*10+"s";
-span.style.animationDelay=Math.random()*5+"s";
-particulas.appendChild(span);
+alert("Quieres saber más del proyecto");
 }
 </script>
+
 </body>
 </html>
